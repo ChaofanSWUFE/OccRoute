@@ -1,0 +1,17 @@
+# Meta-World 2.0.0 源码与下列依赖一起安装；固定下载地址见 README。
+absl-py==2.5.1
+cloudpickle==3.1.2
+etils==1.13.0
+farama-notifications==0.0.6
+fsspec==2026.9.0
+glfw==2.11.0
+gymnasium==1.0.0
+imageio==2.38.0
+importlib-resources==7.1.0
+mujoco==3.2.3
+numpy==1.24.4
+pillow==12.3.0
+pyopengl==3.1.10
+scipy==1.15.3
+typing-extensions==4.16.0
+zipp==4.1.2

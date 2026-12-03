@@ -1,0 +1,88 @@
+defaults:
+  agent_cfg:
+    policy_cfg:
+      classname: offbench.algorithms.continual.hbc.policies.tsn_core_mlp:MLP
+      device: cuda
+      freeze_non_mask_params_after_first: true
+      grow: false
+      high_optimizer_cfg:
+        classname: torch.optim.Adam
+        lr: 0.0003
+      high_scheduler_cfg:
+        T_max: 100000
+        classname: torch.optim.lr_scheduler.CosineAnnealingLR
+      keep_ratio: 0.25
+      keep_ratio_schedule: constant
+      low_optimizer_cfg:
+        classname: torch.optim.Adam
+        lr: 0.0003
+      low_scheduler_cfg:
+        T_max: 100000
+        classname: torch.optim.lr_scheduler.CosineAnnealingLR
+      min_keep_ratio: 0.001
+      occ_aggregation: transition
+      occ_grid_bins: 12
+      occ_metric: cosine
+      occ_threshold: 0.15
+      tsn_mode: high
+      use_occ_routing: true
+  algo_cfg:
+    algorithm:
+      classname: offbench.algorithms.continual.hbc.hbc_base:HBC_Algorithm
+    eval_device: cuda
+    sampler_cfg:
+      classname: offbench.algorithms.singletask.hbc.samplers.her_sampler:HBC_HER_Sampler
+      device: cuda
+    train_device: cuda
+    verbose: true
+  verbose: true
+streams:
+  st1:
+    seeds:
+    - 100
+    - 200
+    - 300
+    overrides:
+      agent_cfg:
+        policy_cfg:
+          occ_route_level: both
+          waysteps: 5
+      algo_cfg:
+        log_infos: true
+        sampler_cfg:
+          her_strategy_params:
+            temperature: 20.0
+          waysteps: 5
+      waysteps: 5
+  av1:
+    seeds:
+    - 100
+    - 200
+    - 300
+    overrides:
+      agent_cfg:
+        policy_cfg:
+          waysteps: 10
+      algo_cfg:
+        log_infos: false
+        sampler_cfg:
+          her_strategy_params:
+            temperature: 150.0
+          waysteps: 10
+      waysteps: 10
+  av2:
+    seeds:
+    - 100
+    - 200
+    - 300
+    overrides:
+      agent_cfg:
+        policy_cfg:
+          waysteps: 10
+      algo_cfg:
+        log_infos: false
+        sampler_cfg:
+          her_strategy_params:
+            temperature: 150.0
+          waysteps: 10
+      waysteps: 10

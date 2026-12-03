@@ -1,0 +1,62 @@
+defaults:
+  agent_cfg:
+    policy_cfg:
+      classname: offbench.algorithms.continual.hbc.policies.tsn_core_mlp:MLP
+      device: cuda
+      freeze_non_mask_params_after_first: true
+      grow: false
+      high_optimizer_cfg:
+        classname: torch.optim.Adam
+        lr: 0.0003
+      high_scheduler_cfg:
+        T_max: 100000
+        classname: torch.optim.lr_scheduler.CosineAnnealingLR
+      keep_ratio: 0.25
+      keep_ratio_schedule: constant
+      low_optimizer_cfg:
+        classname: torch.optim.Adam
+        lr: 0.0003
+      low_scheduler_cfg:
+        T_max: 100000
+        classname: torch.optim.lr_scheduler.CosineAnnealingLR
+      min_keep_ratio: 0.001
+      occ_aggregation: episode
+      occ_bootstrap_count: 32
+      occ_bootstrap_fraction: 0.5
+      occ_copy_budget: ${copy_budget}
+      occ_grid_bins: 12
+      occ_metric: cosine
+      occ_radius_quantile: 0.95
+      occ_random_assignment_seed: 0
+      occ_random_dim: 144
+      occ_random_total_tasks: 8
+      occ_route_level: both
+      occ_routing_signal: random_budget
+      occ_self_normalized_gamma: 2.0
+      occ_threshold: 0.15
+      tsn_mode: high
+      use_occ_routing: true
+      use_occ_self_normalized: false
+      waysteps: 10
+  algo_cfg:
+    algorithm:
+      classname: offbench.algorithms.continual.hbc.hbc_base:HBC_Algorithm
+    eval_device: cuda
+    log_infos: true
+    sampler_cfg:
+      classname: offbench.algorithms.singletask.hbc.samplers.her_sampler:HBC_HER_Sampler
+      device: cuda
+      her_strategy_params:
+        temperature: 150.0
+      waysteps: 10
+    train_device: cuda
+    verbose: false
+  verbose: false
+  waysteps: 10
+streams:
+  av2:
+    seeds:
+    - 100
+    - 200
+    - 300
+    overrides: {}

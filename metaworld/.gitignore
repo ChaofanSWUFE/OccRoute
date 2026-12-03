@@ -1,0 +1,4 @@
+/.work/
+/.sim-venv/
+/.train-venv/
+__pycache__/

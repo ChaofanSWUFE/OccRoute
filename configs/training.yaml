@@ -1,0 +1,49 @@
+agent_cfg:
+  agent_id: ${method}
+  classname: offbench.core.agent:Agent
+  policy_cfg:
+    env: ${environment}
+    high_dropout: 0.1
+    high_hidden_sizes:
+    - 256
+    - 256
+    high_init_scaling: 0.1
+    low_dropout: 0.1
+    low_hidden_sizes:
+    - 256
+    - 256
+    low_init_scaling: 0.1
+    seed: ${training_seed}
+algo_cfg:
+  eval_agent: true
+  eval_every: 100000
+  eval_first: false
+  eval_gamma: 0.99
+  eval_max_episode_steps: 300
+  eval_mode_args:
+    stochastic: false
+  eval_n_episodes: 100
+  eval_reset_args:
+    batch_size: 20
+    exe_type: ubuntu_2204
+  eval_seed: ${training_seed}
+  logging_frequency: 1000
+  sampler_cfg:
+    batch_size: 64
+    context_size: 0
+    her_strategy: exponential
+    padding_size_begin: 0
+    padding_size_end: 0
+    padding_value_begin: 0
+    padding_value_end: 0
+    percentage_episodes: 1.0
+    reward_scale_b: -1.0
+    reward_scale_w: 0.0
+    seed: ${training_seed}
+  train_gradient_steps: 100000
+  train_mode_args: null
+  train_reset_args: null
+  train_save_every: 50000
+  train_seed: ${training_seed}
+seed: ${training_seed}
+stream_name: ${stream}
